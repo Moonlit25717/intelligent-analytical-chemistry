@@ -53,6 +53,24 @@
 
 1. Abramson, J. *et al.* [Accurate structure prediction of biomolecular interactions with AlphaFold 3](https://doi.org/10.1038/s41586-024-07487-w). *Nature* **630**, 493–500 (2024).
    - 用途：展示扩散式生成如何用于蛋白质、核酸、小分子和离子组成的复合体系建模；作为“生成不是凭空作图，而是受化学约束的反演”案例。
+2. Yang, J.; Shi, C.; Wei, Z.; Qian, D.; Han, M.; Liu, X.; Liu, Z. [Diffusion Model-Driven Spectral Noise Modeling and Generative Reconstruction Strategy](https://doi.org/10.1021/acs.analchem.6c02220). *Analytical Chemistry* **98**(33), 24167–24177 (2026).
+   - 用途：第 8.6.1 节与综合案例。以锂矿飞秒激光诱导击穿光谱（LIBS）为例，讨论少样本条件下的噪声建模与生成式重建。7 个校准样品贡献了 210 条光谱，另有 3 个未知测试样品。定量预测误差下降后，仍须单独检查弱峰是否保真。
+3. Mostafapour, S.; Mokari, A.; Guo, S.; Popp, J.; Bocklitz, T. [Raman spectra comparison: cautions and pitfalls of similarity metrics](https://doi.org/10.1016/j.saa.2025.126702). *Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy* **344**, 126702 (2026).
+   - 用途：第 8.6.5 节。比较基线变化、波数漂移与噪声对拉曼谱相似度的影响，解释为何应先校准谱轴，再结合局部峰形评价全谱误差。
+4. Bohde, M.; Manjrekar, M.; Wang, R.; Ji, S.; Coley, C. W. [DiffMS: Diffusion Generation of Molecules Conditioned on Mass Spectra](https://proceedings.mlr.press/v267/bohde25a.html). *Proceedings of the 42nd International Conference on Machine Learning*, PMLR **267**, 4737–4756 (2025).
+   - 用途：第 8.7.2 节。以质谱和已知分子式为条件生成候选结构，说明元素组成约束如何缩小搜索范围，以及为什么仍需区分同分异构体。
+5. Chung, H.; Kim, J.; McCann, M. T.; Klasky, M. L.; Ye, J. C. [Diffusion Posterior Sampling for General Noisy Inverse Problems](https://arxiv.org/abs/2209.14687). *International Conference on Learning Representations* (2023).
+   - 用途：第 8.5 节。说明在反向采样中怎样引入观测约束。论文中的成像反问题可帮助理解方法，光谱任务仍需自行定义仪器响应和噪声模型。
+6. Ho, J.; Jain, A.; Abbeel, P. [Denoising Diffusion Probabilistic Models](https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html). *Advances in Neural Information Processing Systems* **33** (2020).
+   - 用途：第 8.4 节。追溯前向加噪与反向去噪的训练目标，区分训练时加入的噪声与仪器采集时产生的干扰。
+7. Goodfellow, I. J. *et al.* [Generative Adversarial Nets](https://proceedings.neurips.cc/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html). *Advances in Neural Information Processing Systems* **27** (2014).
+   - 用途：第 8.3 节。由生成器与判别器的目标引出一个检验问题：当常见谱形占多数时，如何确认少见的弱峰组合也被保留？
+8. Kingma, D. P.; Welling, M. [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114). *International Conference on Learning Representations* (2014).
+   - 用途：第 8.2 节。说明变分自编码器如何权衡重建误差与潜变量分布约束，讨论低维表示可能遗漏的局部弱峰。
+9. Savitzky, A.; Golay, M. J. E. [Smoothing and Differentiation of Data by Simplified Least Squares Procedures](https://doi.org/10.1021/ac60214a047). *Analytical Chemistry* **36**(8), 1627–1639 (1964).
+   - 用途：第 8.6 节。以局部多项式平滑作为经典对照，在相同峰窗中比较不同窗口长度对峰高、半高宽和面积的影响。
+
+本次新增第 2–9 条。[课程任务 #1](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/1) · [按分支查询更新 PR](https://github.com/Moonlit25717/intelligent-analytical-chemistry/pulls?q=is%3Apr+head%3Ach08%2Ffanhaojia-resources)
 
 <a id="ch09"></a>
 ## 第9章 光谱分析与智能谱学
