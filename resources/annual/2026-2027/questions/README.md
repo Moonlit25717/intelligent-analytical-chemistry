@@ -132,7 +132,7 @@ for name, y in [('参考', ref), ('A', A), ('B', B)]:
     print(name, measure(y))
 ```
 
-[课程任务 #1](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/1) · [按分支查询贡献 PR](https://github.com/Moonlit25717/intelligent-analytical-chemistry/pulls?q=is%3Apr+head%3Ach08%2Ffanhaojia-resources)
+[课程任务 #1](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/1) · [本组贡献 PR #2](https://github.com/Moonlit25717/intelligent-analytical-chemistry/pull/2)
 
 ### ch09
 

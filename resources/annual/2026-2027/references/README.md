@@ -70,7 +70,9 @@
 9. Savitzky, A.; Golay, M. J. E. [Smoothing and Differentiation of Data by Simplified Least Squares Procedures](https://doi.org/10.1021/ac60214a047). *Analytical Chemistry* **36**(8), 1627–1639 (1964).
    - 用途：第 8.6 节。以局部多项式平滑作为经典对照，在相同峰窗中比较不同窗口长度对峰高、半高宽和面积的影响。
 
-本次新增第 2–9 条。[课程任务 #1](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/1) · [按分支查询更新 PR](https://github.com/Moonlit25717/intelligent-analytical-chemistry/pulls?q=is%3Apr+head%3Ach08%2Ffanhaojia-resources)
+**2026 年前沿更新卡｜弱光谱生成式重建。** [Yang 等的 LIBS 光谱研究](https://doi.org/10.1021/acs.analchem.6c02220)将扩散模型用于噪声建模与生成式重建；相较本章的移动平均和 Savitzky–Golay 平滑，它尝试学习谱信号及噪声的分布，再生成候选恢复谱。适用对象是该研究的锂矿 LIBS 数据，不能据此推断对所有光谱仪和样品都有效。论文报告了定量预测误差的改善，但在本章所关心的弱峰保真、虚假峰和跨仪器泛化方面，仍需按独立样品与峰级指标验证；不能把论文结果当成这里合成基准的验证。
+
+本次新增第 2–9 条。[课程任务 #1](https://github.com/Oaham725/intelligent-analytical-chemistry/issues/1) · [本组贡献 PR #2](https://github.com/Moonlit25717/intelligent-analytical-chemistry/pull/2)
 
 <a id="ch09"></a>
 ## 第9章 光谱分析与智能谱学

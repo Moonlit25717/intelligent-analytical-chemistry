@@ -9,6 +9,10 @@
     python code/ch08.py --schedule linear      # 换用线性噪声调度
     python code/ch08.py --rank 8               # 手动指定 PCA 先验维数（默认由验证集选择）
     python code/ch08.py --plot ch08_demo.png   # 另存对照图（需要 matplotlib）
+同组共享数据与评价口径：
+    python code/ch08_exercises/run_diffusion_benchmark.py
+这条命令在何谦的 48 条独立测试谱上调用本文件的条件扩散函数；下方默认命令
+仍是肖茏桢原有的 12 条测试样品演示，两组数字不能跨数据集直接比较。
 
 依赖：仅 numpy（绘图可选 matplotlib）。
 数据来源：全部为参数化合成谱（非实测）。峰形为高斯，观测 = 干净谱 + 线性背景漂移 + 高斯噪声。
