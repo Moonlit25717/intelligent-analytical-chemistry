@@ -385,6 +385,22 @@
       root.setAttribute('data-mounted', 'true');
       if (root.getAttribute('data-lab') === 'ch01-measurement-loop') renderChapterOne(root);
       if (root.getAttribute('data-lab') === 'ch02-data-clinic') renderChapterTwo(root);
+      if (root.getAttribute('data-lab') === 'ch08-spectrum') {
+        var topic = root.getAttribute('data-topic') || '0';
+        if (!/^[0-8]$/.test(topic)) return;
+        var frame = document.createElement('iframe');
+        frame.title = topic === '0' ? '第八章弱光谱恢复实验台' : '第 8.' + topic + ' 节互动实验';
+        frame.loading = 'lazy';
+        frame.style.cssText = 'display:block;width:100%;height:680px;border:0';
+        frame.src = 'assets/labs/ch08/index.html?lab=' + topic;
+        root.replaceChildren(frame);
+        if (topic === '0') {
+          var links = document.createElement('p');
+          links.innerHTML = '<a href="assets/labs/ch08/index.html" target="_blank" rel="noopener" data-no-router>打开完整实验台 ↗</a>　'
+            + '<a href="assets/labs/ch08/index.html" download="第八章光谱实验台.html" data-no-router>下载离线版 ↓</a>';
+          root.prepend(links);
+        }
+      }
     });
   }
 
