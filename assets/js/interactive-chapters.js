@@ -396,8 +396,8 @@
         root.replaceChildren(frame);
         if (topic === '0') {
           var links = document.createElement('p');
-          links.innerHTML = '<a href="assets/labs/ch08/index.html" target="_blank" rel="noopener" data-no-router>打开完整实验台 ↗</a>　'
-            + '<a href="assets/labs/ch08/index.html" download="第八章光谱实验台.html" data-no-router>下载离线版 ↓</a>';
+          links.innerHTML = '<a href="assets/labs/ch08/index.html" target="_blank" rel="noopener" data-no-router>打开第八章正文与实验 ↗</a>　'
+            + '<a href="assets/labs/ch08/index.html" download="第八章互动教材.html" data-no-router>下载完整离线版 ↓</a>';
           root.prepend(links);
         }
       }
