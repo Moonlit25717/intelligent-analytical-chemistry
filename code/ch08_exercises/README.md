@@ -6,9 +6,18 @@
 
 ## 1. 最短运行与文件
 
-在仓库根目录执行；代码只需要 Python 与 NumPy。只有写出复现记录中的示意图时才导入 Matplotlib。
+从仓库根目录运行共享基准或仅查看经典方法的终端汇总，只需 Python 和 NumPy。评价器使用 `np.trapezoid`，请使用 NumPy 2.0 或更高版本。
 
 ```powershell
+python -m pip install "numpy>=2.0"
+python code/ch08_exercises/run_diffusion_benchmark.py
+python code/ch08_exercises/evaluate.py
+```
+
+**完整测试和失败样本图还需要 Matplotlib。** 端到端测试会调用绘图函数，即使只运行下面的测试命令也要安装绘图库。
+
+```powershell
+python -m pip install "numpy>=2.0" matplotlib
 python code/ch08_exercises/evaluate.py --output-dir outputs/ch08_evaluation
 python -m unittest discover -s code/ch08_exercises -p "test_*.py" -v
 ```
@@ -248,7 +257,7 @@ python code/ch08_exercises/evaluate.py --predictions outputs/ch08_shared/conditi
 
 用浏览器打开[第八章完整离线教材](../../assets/labs/ch08/index.html)。在 GitHub 上先下载这个 HTML 文件，再双击打开。左侧目录可以跳到各节正文和实验，手机上用顶部下拉框。综合实验内置共享基准中的三条测试谱，两种噪声都可切换。图中按评价器扣除慢背景，弱峰指标针对最右侧参考峰，虚假峰数和接受判据覆盖整条谱。曲线保留五位小数，判据使用舍入前的数据。8.1–8.8 节另用示意曲线讲解原理。
 
-1. 保持较强噪声，选择 U01-S10 并放大弱峰。切换移动平均和条件扩散，比较面积超差与漏检的区别。
+1. 保持较强噪声，选择 U01-S10 并放大弱峰。黄色搜索窗以 1679.26 cm⁻¹ 为中心，两侧各延伸 1.5 倍参考半高宽，约 15.37 cm⁻¹。条件扩散曲线在窗内的最高采样点（红点）位于 1666 cm⁻¹，只达到参考峰高的 22.51%，低于红色虚线所示的 25% 检出阈值。此峰记为漏检。切回全谱，另一个 1481.55 cm⁻¹ 的峰半高宽偏差为 +42.04%。逐峰提示按参考峰位分行列出异常，虚假峰可展开查看位置。
 2. 在相同条件下切到 U03-S06，判断条件扩散能否通过整谱检查。
 3. 换成 U01-S01，切回全谱。即使目标弱峰检出，其他位置的虚假峰也会影响整谱判断。
 

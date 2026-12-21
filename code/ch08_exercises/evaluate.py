@@ -321,6 +321,9 @@ class AcceptanceCriteria:
     false_peak_min_separation_cm1: float = 12.0
     false_peak_edge_margin_cm1: float = 24.0
 
+    def search_radius(self, peak: PeakTruth) -> float:
+        return min(self.search_half_window_fwhm, self.peak_window_fwhm) * peak.fwhm_cm1
+
     def position_tolerance(self, peak: PeakTruth) -> float:
         return max(
             self.position_abs_tolerance_cm1,
@@ -455,6 +458,19 @@ def _half_maximum_crossings(
     return float(left), float(right)
 
 
+def search_apex(
+    axis: np.ndarray, residual: np.ndarray, peak: PeakTruth, criteria: AcceptanceCriteria
+) -> int:
+    """返回搜索窗内最高采样点的索引，供峰形评价和教学图共用。"""
+    radius = criteria.search_radius(peak)
+    candidates = np.flatnonzero(
+        (axis >= peak.center_cm1 - radius) & (axis <= peak.center_cm1 + radius)
+    )
+    if candidates.size == 0:
+        raise ValueError("评价窗口内没有谱轴采样点")
+    return int(candidates[np.argmax(residual[candidates])])
+
+
 def _measure_reference_peak(
     base: PeakResult,
     axis: np.ndarray,
@@ -465,14 +481,7 @@ def _measure_reference_peak(
     half_window = criteria.peak_window_fwhm * peak.fwhm_cm1
     lo = int(np.searchsorted(axis, peak.center_cm1 - half_window, side="left"))
     hi = int(np.searchsorted(axis, peak.center_cm1 + half_window, side="right") - 1)
-    search_radius = criteria.search_half_window_fwhm * peak.fwhm_cm1
-    candidates = np.flatnonzero(
-        (axis >= max(peak.center_cm1 - search_radius, axis[lo]))
-        & (axis <= min(peak.center_cm1 + search_radius, axis[hi]))
-    )
-    if candidates.size == 0:
-        raise ValueError("评价窗口内没有谱轴采样点")
-    apex = int(candidates[np.argmax(residual[candidates])])
+    apex = search_apex(axis, residual, peak, criteria)
     apex_height = float(residual[apex])
 
     # 峰高低于参考高度的 25% 视为化学上未检出；不能用微小噪声凸起计算峰形。
